@@ -119,7 +119,7 @@ matrix-os --port 8080
 
 ### Web Interface
 
-The web interface starts automatically at `http://localhost:8000` and is **always available**—whether running on actual hardware or in simulation mode. It provides:
+The web interface starts automatically at `http://localhost` and is **always available**—whether running on actual hardware or in simulation mode. It provides:
 
 - **Display**: Real-time MJPEG stream of the matrix display with system status below it—uptime, current app, brightness, and per-app state (running / live / focus)
 - **Apps**: Configure the app roster live—enable/disable apps, set rotation duration, toggle persist, edit app parameters, and add/remove apps
@@ -502,7 +502,7 @@ Modify `core/config.py` to adjust hardware settings for your setup.
 
 ### Simulation Mode
 
-When running without hardware (e.g., on macOS or without root), MatrixOS automatically runs in simulation mode. The web interface at `http://localhost:8000` shows exactly what would appear on the physical display.
+When running without hardware (e.g., on macOS or without root), MatrixOS automatically runs in simulation mode. The web interface at `http://localhost` shows exactly what would appear on the physical display.
 
 ## Development
 

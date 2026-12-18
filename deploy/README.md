@@ -48,7 +48,7 @@ systemctl status matrix      # on the Pi
 journalctl -u matrix -f      # follow logs
 ```
 
-The web UI is available at `http://<pi-host>:<matrix_os_port>` (default 8000):
+The web UI is available at `http://<pi-host>:<matrix_os_port>` (default 80):
 Display, **Status**, **Apps**, and Logs pages.
 
 Re-running the playbook re-syncs and restarts the service.

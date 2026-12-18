@@ -136,7 +136,7 @@ def setup_web_logging():
     return shared_state
 
 
-def run_web_server_thread(host: str = "0.0.0.0", port: int = 8000):
+def run_web_server_thread(host: str = "0.0.0.0", port: int = 80):
     """Run the web server in a background thread."""
     import asyncio
     import time
@@ -187,8 +187,8 @@ def main():
     parser.add_argument(
         "--port",
         type=int,
-        default=8000,
-        help="Web server port (default: 8000)",
+        default=80,
+        help="Web server port (default: 80)",
     )
     args = parser.parse_args()
 
