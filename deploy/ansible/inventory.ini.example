@@ -10,4 +10,4 @@ matrixpi.local ansible_user=pi
 
 [pi:vars]
 # Web UI port (systemd ExecStart uses this)
-matrix_os_port=8000
+matrix_os_port=80

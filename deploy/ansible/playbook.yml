@@ -13,7 +13,7 @@
     home_dir: "{{ ansible_facts['env']['HOME'] }}"
     project_dir: "{{ home_dir }}/matrix-os"
     uv_bin: "{{ home_dir }}/.local/bin/uv"
-    # matrix_os_port comes from inventory ([pi:vars]); the template defaults to 8000.
+    # matrix_os_port comes from inventory ([pi:vars]); the template defaults to 80.
 
   tasks:
     - name: Sync project files to the Pi home directory

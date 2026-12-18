@@ -85,9 +85,6 @@ pip install -e .
 Create a `.env` file with your API keys:
 
 ```bash
-# Stocks (TwelveData)
-stocks_api_key=your_key
-
 # Slack
 slack_user_id=your_user_id
 slack_token=your_token
@@ -119,7 +116,7 @@ matrix-os --port 8080
 
 ### Web Interface
 
-The web interface starts automatically at `http://localhost:8000` and is **always available**—whether running on actual hardware or in simulation mode. It provides:
+The web interface starts automatically at `http://localhost` and is **always available**—whether running on actual hardware or in simulation mode. It provides:
 
 - **Display**: Real-time MJPEG stream of the matrix display with system status below it—uptime, current app, brightness, and per-app state (running / live / focus)
 - **Apps**: Configure the app roster live—enable/disable apps, set rotation duration, toggle persist, edit app parameters, and add/remove apps
@@ -475,7 +472,7 @@ api_key = self.get_env("api_key", default="")
 | `EarthApp`       | Earth with real-time day/night terminator          |
 | `ImageViewerApp` | Display static images (PNG, GIF support)           |
 | `SlackStatusApp` | Show Slack user status and presence                |
-| `StocksApp`      | Stock prices with intraday charts (TwelveData API) |
+| `StocksApp`      | Stock prices with intraday charts (Yahoo Finance, no key needed) |
 | `WeatherApp`     | Current weather conditions (OpenWeatherMap API)    |
 
 ## Hardware
@@ -502,7 +499,7 @@ Modify `core/config.py` to adjust hardware settings for your setup.
 
 ### Simulation Mode
 
-When running without hardware (e.g., on macOS or without root), MatrixOS automatically runs in simulation mode. The web interface at `http://localhost:8000` shows exactly what would appear on the physical display.
+When running without hardware (e.g., on macOS or without root), MatrixOS automatically runs in simulation mode. The web interface at `http://localhost` shows exactly what would appear on the physical display.
 
 ## Development
 
