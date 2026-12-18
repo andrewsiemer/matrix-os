@@ -8,7 +8,6 @@ dependencies = [
     "requests>=2.31.0",
     "pytz>=2024.1",
     "numpy>=1.24.0",
-    "twelvedata>=1.2.0",
     "rgbmatrix==0.0.1; sys_platform == 'linux'",
     "pillow>=11.3.0",
     "pydantic-settings>=2.0.0",

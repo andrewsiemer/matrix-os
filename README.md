@@ -85,9 +85,6 @@ pip install -e .
 Create a `.env` file with your API keys:
 
 ```bash
-# Stocks (TwelveData)
-stocks_api_key=your_key
-
 # Slack
 slack_user_id=your_user_id
 slack_token=your_token
@@ -475,7 +472,7 @@ api_key = self.get_env("api_key", default="")
 | `EarthApp`       | Earth with real-time day/night terminator          |
 | `ImageViewerApp` | Display static images (PNG, GIF support)           |
 | `SlackStatusApp` | Show Slack user status and presence                |
-| `StocksApp`      | Stock prices with intraday charts (TwelveData API) |
+| `StocksApp`      | Stock prices with intraday charts (Yahoo Finance, no key needed) |
 | `WeatherApp`     | Current weather conditions (OpenWeatherMap API)    |
 
 ## Hardware

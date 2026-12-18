@@ -3,10 +3,8 @@ Stocks App
 
 Displays stock price and a 1-minute intraday chart.
 
-Data providers (tried in order, no per-day credit budget):
-1. Yahoo Finance chart endpoint -- free, no API key, one call returns the
-   intraday series and the previous close.
-2. TwelveData -- only used if Yahoo fails and `stocks_api_key` is configured.
+Data comes from Yahoo Finance's chart endpoint -- free, no API key, and one
+call returns the intraday series and the previous close.
 
 Refresh cadence is decided locally from the US/Eastern clock: every minute while
 the session is open, then slowly overnight/weekends (which also picks up holidays
@@ -81,42 +79,6 @@ def fetch_yahoo(symbol: str) -> Tuple[List[Candle], float]:
     return candles, float(prev_close)
 
 
-def fetch_twelvedata(symbol: str, api_key: str) -> Tuple[List[Candle], float]:
-    """Fallback provider. Costs two credits per call, so only used when Yahoo fails."""
-    base = "https://api.twelvedata.com"
-    ts = requests.get(
-        f"{base}/time_series",
-        params={
-            "symbol": symbol,
-            "interval": "1min",
-            "outputsize": _SESSION_MINUTES,
-            "timezone": "America/New_York",
-            "apikey": api_key,
-        },
-        timeout=_HTTP_TIMEOUT,
-    ).json()
-    if ts.get("status") == "error" or not ts.get("values"):
-        raise ValueError(f"TwelveData: {ts.get('message', 'no data')}")
-
-    values = ts["values"]  # newest first
-    latest_day = values[0]["datetime"][:10]
-    candles: List[Candle] = []
-    for v in reversed(values):
-        if not v["datetime"].startswith(latest_day):
-            continue
-        dt = datetime.strptime(v["datetime"], "%Y-%m-%d %H:%M:%S").replace(tzinfo=_EASTERN)
-        if _OPEN_MIN <= dt.hour * 60 + dt.minute < _CLOSE_MIN:
-            candles.append((dt, float(v["open"]), float(v["close"])))
-
-    quote = requests.get(
-        f"{base}/quote", params={"symbol": symbol, "apikey": api_key}, timeout=_HTTP_TIMEOUT
-    ).json()
-    prev_close = quote.get("previous_close")
-    if not candles or not prev_close:
-        raise ValueError("TwelveData: incomplete data")
-    return candles, float(prev_close)
-
-
 def build_graph(candles: List[Candle], prev_close: float) -> Dict:
     """Downsample a session to 64 columns, 17px high, around the previous close."""
     if not candles:
@@ -176,7 +138,6 @@ class StocksApp(BaseApp):
         super().__init__(*args, **kwargs)
 
         self._symbol = symbol
-        self._api_key = self.get_env("stocks_api_key", "")
 
         self._current_price: Optional[float] = None
         self._close_price: Optional[float] = None
@@ -219,21 +180,11 @@ class StocksApp(BaseApp):
             )
         self._next_fetch = 0.0
 
-    def _fetch_candles(self) -> Tuple[List[Candle], float]:
-        try:
-            return fetch_yahoo(self._symbol)
-        except Exception as e:
-            log.warning("%s: Yahoo fetch failed: %s", self._symbol, e)
-            if not self._api_key:
-                raise
-        log.info("%s: falling back to TwelveData", self._symbol)
-        return fetch_twelvedata(self._symbol, self._api_key)
-
     def _refresh(self) -> None:
         """Fetch, publish and cache. Runs on a background thread."""
         delay = _FAIL_RETRY
         try:
-            candles, prev_close = self._fetch_candles()
+            candles, prev_close = fetch_yahoo(self._symbol)
             price = candles[-1][2]
             diff = price - prev_close
             percent = diff / prev_close * 100 if prev_close else 0.0
